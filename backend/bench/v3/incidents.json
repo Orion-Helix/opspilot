@@ -1,0 +1,13 @@
+{
+  "probe-02": "cpu",
+  "probe-03": "selector",
+  "probe-06": "init",
+  "probe-08": "mount",
+  "probe-04": "config",
+  "probe-01": "backoff",
+  "checkout-oom": "oom",
+  "probe-05": "image",
+  "invoice-error": "exit",
+  "probe-07": "readiness",
+  "catalog-ready": "healthy"
+}

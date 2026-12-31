@@ -1,0 +1,72 @@
+{
+  "http": {
+    "reads": 30,
+    "rows": 281,
+    "guest": 401,
+    "restricted": 403,
+    "blocked": [
+      "POST /demo/v18/workspace",
+      "PUT /demo/v18/workspace",
+      "PATCH /demo/v18/workspace",
+      "DELETE /demo/v18/workspace",
+      "POST /demo/v18/report",
+      "PUT /demo/v18/report",
+      "PATCH /demo/v18/report",
+      "DELETE /demo/v18/report",
+      "POST /demo/v18/approve",
+      "POST /demo/v18/retry",
+      "GET /demo/v18/raw",
+      "GET /openapi.json",
+      "GET /docs",
+      "GET /api/v1/sessions",
+      "POST /api/v1/chat",
+      "POST /demo/v18/upload",
+      "POST /demo/v15/diagnose",
+      "GET /demo/v17/evidence",
+      "POST /api/v1/feedback"
+    ],
+    "p95_ms": 3.157,
+    "v17_json_bytes": 49129,
+    "v18_json_bytes": 18073,
+    "exports": 12,
+    "slowest_report_ms": 3.285,
+    "invalid_filters": 8
+  },
+  "ready_seconds": 1.48,
+  "browser": {
+    "browser": "159.0.8154.113",
+    "widths": [
+      1440,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "workspace_requests": 1,
+    "filters": true,
+    "keyboard": true,
+    "tour_steps": 5,
+    "restored": true,
+    "field": true,
+    "downloads": [
+      [
+        "csv",
+        6
+      ],
+      [
+        "html",
+        6
+      ],
+      [
+        "md",
+        1
+      ]
+    ],
+    "offline_rows": 281,
+    "portable_demo": true,
+    "embedded_report_identical": true,
+    "errors": 0
+  },
+  "files_unchanged": 7,
+  "shutdown": true
+}

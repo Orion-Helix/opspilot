@@ -1,0 +1,32 @@
+.scroll{min-height:0;flex:1;overflow:auto}
+.page{max-width:1130px;margin:auto;padding:28px 40px 48px;color:#153045}
+.head,.tabs,.caption,.test,.nav,.head span{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.head,.caption,.test{justify-content:space-between}
+.page h1,.page h2,.page h3{margin:0;letter-spacing:-.35px}
+.page h1{font-size:26px}
+.page h2{font-size:20px}
+.page h3{font-size:16px}
+.page p,.page small{font-size:13px;color:#557084;margin:6px 0 0;line-height:1.65}
+.page small{margin-left:6px;font-weight:400}
+.head span{color:#056758;background:#e1f2ec;padding:7px 14px;border-radius:25px;font-weight:600;font-size:13px;gap:6px}
+.tabs{border-bottom:1px solid #d4dfe7;gap:24px;margin:10px 0 24px}
+.page .tabs button{padding:10px 2px 12px;color:#536b7c;font-weight:600;border-bottom:3px solid transparent}
+.page .tabs button[aria-pressed=true]{color:#057762;border-bottom-color:#057762}
+.page select{border:1px solid #d1dce5;border-radius:8px;font:inherit;min-width:136px;height:38px;background:white;padding:0 10px;color:#19364a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stats>div,.panel{background:#fff;border:1px solid #dce5eb;border-radius:14px;padding:18px 22px}
+.stats>div{padding:15px 20px;color:#526c7c}
+.stats strong{display:block;font-weight:650;font-size:26px;color:#13344b;font-variant-numeric:tabular-nums}
+.stats>div:last-child strong{color:#904914}
+.keys,.entry{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.35fr;align-items:center;gap:8px;min-height:46px;border-bottom:1px solid #edf1f5}
+.keys{color:#627586;font-size:13px;margin-top:6px}
+.entry b{font:13px Consolas,monospace}
+.entry em{display:inline-block;border-radius:6px;padding:3px 9px;font:500 13px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+.ok{color:#086956;background:#e6f6f1}
+.hold{color:#874708;background:#fff3dc}
+.nav{justify-content:flex-end;margin-top:14px;color:#547084}
+.page .nav button{color:#086956;border:1px solid #d3e1e2;padding:6px 14px;border-radius:8px}
+.test{border-top:1px solid #e1e8ee;margin-top:15px;padding-top:15px}
+.test span{color:#146854;font-weight:600}
+.panel+p{margin-top:12px}
+@media(max-width:790px){.page{padding:18px 14px 40px}.page h1{font-size:22px}.head{gap:8px}.page h2{font-size:18px}.tabs{gap:14px;margin-bottom:18px}.panel{padding:15px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stats>div{padding:9px 12px;font-size:13px}.stats strong{font-size:23px}.keys{display:none}.entry{grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:13px;padding:11px 0}.entry b{grid-column:1/-1}.entry div{grid-column:1/-1}.entry span:before{display:block;color:#637888;font-size:12px}.entry span:nth-child(2):before{content:"原报"}.entry span:nth-child(3):before{content:"调账方"}.entry span:nth-child(4):before{content:"末次"}.caption{gap:8px}.nav{gap:8px}.test{gap:6px}.page .nav button{padding:7px 10px}}

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+web/dist/
+.npm-cache/
+.next/
+.next-demo/
+*.tsbuildinfo
+local-dist/
+out/
+
+# Env / secrets
+.env
+.env.local
+*.pem
+
+# Data / runtime
+data/
+volumes/
+chroma_data/
+*.log
+demo-results.json
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+*.p12
+*.key
+*.zip
+*.onnx
+*.safetensors
+*.xlsx
+backend/evaluation/*
+!backend/evaluation/v17/

@@ -1,0 +1,13 @@
+{
+  "archive": "original-v4.zip",
+  "upstream": "OpsPilot-V4.0-5090.zip",
+  "sha256": "c60ab310fd75ff67afa028f061bceb2ab1a9d6f6f83cb8b3a3940d07979b5dea",
+  "archive_files": 602,
+  "files": {
+    "backend/full.py": "c5dd7d5f89a5771b2860853dfb396e33fbc3bbaddb443e4d80ac3c09718bc9c6",
+    "backend/scripts/lab_verify.py": "3f46d634f0b82970e199b942a85c0b885e12384c3ffa8f3e1ce78debd7e886f3",
+    "backend/scripts/verify_v3.py": "2b62a5af639602e0f2da00aae34b2b832bc78760c9b6344c31b02a9d51c6fc28",
+    "backend/scripts/verify_v4.py": "90df143fb852882a9ce63f4fa671f1489879ba479aa4340cee6cef987286b051",
+    "backend/scripts/verify_v4_demo.py": "8cb9d8a8ad6ea4a7e7733def3dbaa08f31a79b8131451a42d6e813f6ae312d00"
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OpsPilot V18 · 只读演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#18354c;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#112d43;color:#fff}header div,main{width:min(92%,1060px);margin:auto}header div,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header div{padding:14px 0}header b{font-size:22px}header span{font-size:13px;color:#93e9d9}main{margin:5vh auto}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+button,a{background:white;border:1px solid #c9dae3;border-radius:9px;padding:10px 15px;font:inherit;font-size:15px;cursor:pointer;color:#274c61;text-decoration:none}
+button:hover:enabled,button[aria-pressed=true],a,#next{background:#076f67;color:#fff;border-color:#076f67}
+article{background:white;border-radius:16px;border:1px solid #dce7ec;padding:clamp(18px,4vw,42px);margin:20px 0;box-shadow:0 12px 50px #1b456708}
+small{color:#076f67;font-weight:bold}h1{margin:6px 0 10px;line-height:1.4;font-size:clamp(24px,3vw,33px)}p{margin:9px 0;color:#39586b}
+ul{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;list-style:none;margin:22px 0}
+li{padding:17px 20px;background:#f1f6fa;border-radius:12px;color:#4c6a7c;font-size:14px}
+strong{display:block;font-size:clamp(18px,2.2vw,27px);color:#123549}li:last-child{background:#fff3e9}li:last-child strong{color:#a14b23}
+aside{border-left:4px solid #159d8d;background:#ecf8f6;padding:17px;color:#135c58;border-radius:5px}
+#picker{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}#picker button{font:14px Consolas,monospace;padding:8px 12px}
+footer{font-size:14px;color:#5e7788}footer div{display:flex;gap:8px;flex:none}
+button:disabled{opacity:.5;cursor:default}a{display:inline-block;margin-top:18px}a[hidden]{display:none}
+@media(max-width:700px){main{margin-top:18px}nav button{font-size:12px;padding:8px 2px}nav button span{display:block}nav{gap:4px}
+ul{grid-template-columns:1fr;gap:6px;margin:15px 0}li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}footer{flex-direction:column-reverse}article{margin:10px 0}header b{font-size:17px}header span{font-size:12px}}
+</style>
+<header><div><b>OpsPilot　V18</b><span>离线演示　/　只读</span></div></header>
+<main>
+<nav aria-label="演示章节"></nav>
+<article aria-live="polite">
+<small id="source"></small><h1></h1><p id="intro"></p>
+<div id="picker"></div><ul></ul>
+<aside></aside>
+<a id="save" download="OpsPilot-V18-priority.html" hidden href="data:text/html;base64,$payload">下载 6 项核查报告　↓</a>
+</article>
+<footer><span>现场尚未验收。公开年度汇总与模拟回放不能用来确认交易。</span>
+<div><button id="prev">上一步</button><button id="next">下一步</button></div></footer>
+<noscript>此演示需要 JavaScript。可直接打开同目录的 annual.html 阅读报告。</noscript>
+</main>
+<script>
+const d=$data;
+const el=s=>document.querySelector(s),tabs=["发现差额","证据缺失","时钟偏差","人工复核","导出报告"];
+let step=0;
+function button(txt,fn,pressed){
+ const b=document.createElement("button");b.textContent=txt;b.onclick=fn;b.setAttribute("aria-pressed",String(pressed));return b;
+}
+function draw(i,index=0){
+ step=i;
+ el("nav").replaceChildren(...tabs.map((v,n)=>{
+   const b=button(v,()=>draw(n),n===i),a=document.createElement("span");a.textContent="0"+(n+1)+"　";b.prepend(a);return b;
+ }));
+ function card(src,title,intro,cells,advice){
+   el("#source").textContent=src;el("h1").textContent=title;el("#intro").textContent=intro;el("aside").textContent=advice;
+   el("ul").replaceChildren(...cells.map(([k,v])=>{const li=document.createElement("li"),b=document.createElement("strong");b.textContent=v;li.append(k,b);return li}));
+ }
+ const picker=el("#picker");picker.replaceChildren();
+ if(i<2){
+   const rows=d.rows.filter(r=>r[2]===(i?"incomplete":"new_gap"));
+   const [ref,year,key,party]=rows[index],g=d.groups[key];
+   picker.replaceChildren(...rows.map((r,n)=>button("GY-"+r[0].slice(0,8),()=>draw(i,n),index===n)));
+   card("圭亚那 EITI 公开汇总　/　"+year+"　/　GY-"+ref,
+     i?"末次仍缺记录，为什么不能填零？":"从 "+d.total+" 个项目中找到 "+rows.length+" 个新增差额",
+     g.why+"  可点选下方代号切换项目。",
+     [["原报",g.before],["调整",d.parties[party]],["末次",g.after]],g.todo);
+ }else if(i===2){
+   const t=d.timings[index===0?2:3],ms=(t.operation_us+t.transit_us)/1000;
+   picker.replaceChildren(...["传递迟到","生成迟到"].map((v,n)=>button(v,()=>draw(i,n),index===n)));
+   card("真实设备测量 × 合成时长　/　独立场景","超过 100 ms，慢在哪里？",
+     "对 "+d.samples+" 条设备测量逐条回放。点击比较两种迟到路径。",[
+       ["证据生成",t.operation_us/1000+" ms"],["传递耗时",t.transit_us/1000+" ms"],["收到时",ms+" ms"]],
+     (index?"证据生成时就已超时。":"生成在期限内，传递使证据迟到。")+"直接比较不同主机的时间戳会提前采信 "+t.naive_early+" 次。");
+ }else if(i===3){
+   const a=d.review;
+   card("模拟签核　/　真实复核 "+a.live+" 次","签核完成后，仍要能撤销和重开",
+    "重开次数包含在闭环次数中。异常拦截来自另行构造的 "+a.kinds+" 类测试。",
+    [["模拟闭环",a.closed],["其中重开",a.reopened],["异常拦截",a.blocked]],
+    "四路一致地采用错误映射时，"+a.common+" 个模拟案例均判断错误。必须回查独立原件，不能仅凭签名放行。");
+ }else{
+   card("仅含公开脱敏项目　/　"+d.scope,"带走核查清单，保留未知项",
+    "下载后可脱网展开明细、查看建议或打印。完整工作台还可按年度、调整方或项目代号生成 CSV 和 Markdown。",
+    [["新增差额",d.rows.filter(r=>r[2]==="new_gap").length],["末次缺证",d.rows.filter(r=>r[2]==="incomplete").length],["优先核查",d.rows.length]],
+    "示例报告已随演示文件打包。现场材料须另行在获授权的本机核验，演示不会上传或写入业务系统。");
+ }
+ el("#prev").disabled=!step;el("#next").textContent=step===4?"重新演示":"下一步";el("#save").hidden=step!==4;
+}
+el("#prev").onclick=()=>draw(step-1);el("#next").onclick=()=>draw((step+1)%5);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&step<4)draw(step+1);if(e.key==="ArrowLeft"&&step>0)draw(step-1)});
+draw(0);
+</script></html>
