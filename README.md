@@ -1,10 +1,25 @@
-# OpsPilot · 本地只读诊断工作台
+# OpsPilot · 运维知识检索与故障诊断
+
+**刚发布的服务开始报 HTTP 502，先查网关还是上游应用？** 从[这份排障手册](runbook_files/network/http-502-gateway.md)出发，可以跟着一次查询，查看系统如何检索相关段落、核对引用，以及在证据不足时保留疑点。
+
+| 诊断步骤 | 关键实现 |
+| --- | --- |
+| 确定检索范围 | [识别服务域](backend/app/harness/agents/intent_agent.py)，[改写查询](backend/app/harness/agents/query_rewriter.py)，把用户描述的症状和手册中的术语对应起来。 |
+| 找到排查依据 | [混合检索](backend/app/retrieval/hybrid.py)分别用 BM25 和向量召回，按片段 ID 去重，用 RRF 融合排名，再对候选片段[重排](backend/app/retrieval/reranker.py)。 |
+| 核对诊断结论 | [生成带引用的回答](backend/app/harness/agents/answer_agent.py)，[检查引用和原文](backend/app/harness/agents/verifier_agent.py)。例如，网关返回 502 时，还要对照上游错误日志和发布记录才能判断故障位置。 |
+| 复查事件链 | [诊断器](backend/v13/diagnose.py)按 trace、key 和 span 关联调用记录与服务事件，分别检查请求是否发出、服务是否收到、执行是否结束。 |
+
+[智能体编排](backend/app/harness/orchestrator.py) · [检索评测代码](backend/app/retrieval/arena.py) · [运维手册](runbook_files/) · [Agent 服务](services/pi-agent/src/)
+
+上述模块来自不同阶段的故障分诊与事件诊断实验。检索评测脚本所需的 `cards.psv` 未随仓库发布。
+
+当前可直接体验的 **V18 只读工作台** 关闭了对话和通用写入接口，使用规则核对多来源记录，离线生成报告，无需模型 API。
+
+## V18 演示 · 从 281 项记录中找出 6 项优先复核对象
 
 **一份对账记录从相符变为有差额，先查哪一方的材料？** OpsPilot 把原报、调整记录和末次结果放在同一条核查路径上。工作台给出待查材料和判断依据，不能据此确认单笔支付、判定责任或执行交易。
 
 [五步演示](reports/v18/demo.html) · [优先清单](reports/v18/priority.html) · [工作台操作](backend/v18/README.md) · [数据与复验](DATA.md)
-
-## 先看一个例子
 
 下载仓库并解压，在浏览器中打开 `reports/v18/demo.html`，使用左右方向键翻页。页面无需联网或登录。切换到第二步，可以看到缺失记录如何保留为“未知”。最后一步可下载独立的核查清单。
 
@@ -46,7 +61,5 @@ python -m v17.boundary
 ## 本地交互版
 
 Windows 下运行 `Start-OpsPilot-V18-Trial.cmd`，首次启动需联网安装 Python 与 Node.js 依赖，建议 Python 3.14 和 Node.js 24。访问 <http://127.0.0.1:8819/>，选择工程师演示身份。用 `Stop-OpsPilot-V18-Trial.cmd` 结束。该服务仅供本机演示，请勿转发端口。
-
-[服务域知识检索](backend/app/retrieval/)、[运维手册样例](runbook_files/)与 [Agent 服务](services/pi-agent/src/)保留了项目早期的故障分诊实现。V18 只读入口关闭了通用写操作和对话接口。报告内容由规则和核查记录生成，不需要模型 API。
 
 本仓库提供公开年度汇总的脱敏派生结果、合成测试和源码。未包含原始工作簿、历史留出集、私有日志、模型权重或生产连接配置。现场核验尚未完成。
